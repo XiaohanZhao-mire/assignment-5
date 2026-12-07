@@ -1,0 +1,179 @@
+{
+  "pretraining": {
+    "steps": 2000,
+    "seed": 42,
+    "tokens": 254512,
+    "vocabulary": 10000,
+    "validation_loss_128_windows": 5.315056324005127,
+    "corpus_sha256": "4b62dd229cff980172792873a5066a411f820f0a43dc6671e784db01a8edacfb"
+  },
+  "rl_steps": 600,
+  "rollouts_per_step": 64,
+  "reward": "one point per correct boundary",
+  "train_prompts": [
+    "the count of monte cristo",
+    "as soon as he could",
+    "the captain looked at him",
+    "the young man was silent",
+    "i do not know why",
+    "the door was opened by",
+    "the ship was in port",
+    "she turned to the count",
+    "when they reached the house",
+    "it was a long time",
+    "they returned to the island",
+    "he spoke in a whisper",
+    "they had seen the letter",
+    "the king gave his word",
+    "a friend from the village",
+    "the old man looked up",
+    "i have come to ask",
+    "on arriving at the castle",
+    "you are a good friend",
+    "the captain raised his hand",
+    "he came into the room",
+    "where did the stranger go",
+    "in the middle of town",
+    "before the sun came up"
+  ],
+  "development_prompts": [
+    "tell me about the prisoner",
+    "what did the sailor see",
+    "the judge",
+    "at the harbor after sunset",
+    "who carried the letter",
+    "the visitor knocked twice",
+    "describe the scene",
+    "what happened to the young captain",
+    "the woman opened the window",
+    "why did the count return",
+    "during the evening meal",
+    "on the island"
+  ],
+  "held_out_prompts": [
+    "tell us what happened in paris",
+    "the traveler",
+    "at the prison gate",
+    "the messenger arrived at dawn",
+    "how did the voyage begin",
+    "inside the dark cell",
+    "the captain read the note",
+    "far away from the city",
+    "what did the stranger want",
+    "a storm approached",
+    "under the stone bridge",
+    "when the trial was over"
+  ],
+  "before": {
+    "start_correct": 9,
+    "end_correct": 3,
+    "both_correct": 0,
+    "completions": 384,
+    "examples": [
+      {
+        "prompt": "tell us what happened in paris",
+        "first_draw": "you tell me i know not that louis dants if"
+      },
+      {
+        "prompt": "the traveler",
+        "first_draw": "of becoming and sentries in waiting of a acquaintance of"
+      },
+      {
+        "prompt": "at the prison gate",
+        "first_draw": "were rapidly then the man so saying do you breathe"
+      },
+      {
+        "prompt": "the messenger arrived at dawn",
+        "first_draw": "with a drunken pleasure and albert might be trusted you"
+      },
+      {
+        "prompt": "how did the voyage begin",
+        "first_draw": "at the adventure of the emotion serious chaplain yes i"
+      },
+      {
+        "prompt": "inside the dark cell",
+        "first_draw": "that of a great society was saluted when he spoke"
+      },
+      {
+        "prompt": "the captain read the note",
+        "first_draw": "of luigi vampa which he arrived into his white teeth"
+      },
+      {
+        "prompt": "far away from the city",
+        "first_draw": "at once again yes the first journey by another soldiers"
+      },
+      {
+        "prompt": "what did the stranger want",
+        "first_draw": "of adopting in every word and let us recollect the"
+      },
+      {
+        "prompt": "a storm approached",
+        "first_draw": "his head to reach the door and supple and the"
+      },
+      {
+        "prompt": "under the stone bridge",
+        "first_draw": "flowing of praise cheer m de villefort remain and a"
+      },
+      {
+        "prompt": "when the trial was over",
+        "first_draw": "with a bitter tone and the young man had sent"
+      }
+    ]
+  },
+  "after": {
+    "start_correct": 384,
+    "end_correct": 384,
+    "both_correct": 384,
+    "completions": 384,
+    "examples": [
+      {
+        "prompt": "tell us what happened in paris",
+        "first_draw": "he was that the englishman she had chosen dants said"
+      },
+      {
+        "prompt": "the traveler",
+        "first_draw": "he came and sentries in waiting of a acquaintance said"
+      },
+      {
+        "prompt": "at the prison gate",
+        "first_draw": "he could then see the dark smile of bed said"
+      },
+      {
+        "prompt": "the messenger arrived at dawn",
+        "first_draw": "he disposed that he had however might be trusted said"
+      },
+      {
+        "prompt": "how did the voyage begin",
+        "first_draw": "he had all my thought for serious chaplain yes said"
+      },
+      {
+        "prompt": "inside the dark cell",
+        "first_draw": "he was a great terrible was saluted when he said"
+      },
+      {
+        "prompt": "the captain read the note",
+        "first_draw": "he added took the small door he arrived at said"
+      },
+      {
+        "prompt": "far away from the city",
+        "first_draw": "he fell into the parent except and then he said"
+      },
+      {
+        "prompt": "what did the stranger want",
+        "first_draw": "he saw in his head and let us recollect said"
+      },
+      {
+        "prompt": "a storm approached",
+        "first_draw": "he raised his emotion thrice denied an opportunity of said"
+      },
+      {
+        "prompt": "under the stone bridge",
+        "first_draw": "he had came to a poor owner of his said"
+      },
+      {
+        "prompt": "when the trial was over",
+        "first_draw": "he was at least and the end of resuming said"
+      }
+    ]
+  }
+}

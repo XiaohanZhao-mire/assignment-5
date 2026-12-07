@@ -9,13 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build deployment image
-        run: docker build -t assignment4-cifar .
+        run: docker build -t assignment5-rl .
       - name: Test architectures, training step, real models, and API
         run: |
-          docker run --rm -v "$PWD/tests:/code/tests:ro" -v "$PWD/scripts:/code/scripts:ro" assignment4-cifar uv run --frozen pytest -q
+          docker run --rm -v "$PWD/tests:/code/tests:ro" -v "$PWD/scripts:/code/scripts:ro" assignment5-rl uv run --frozen pytest -q
       - name: Start deployment and query it over HTTP
         run: |
-          docker run -d --name assignment-api -p 8000:8000 assignment4-cifar
+          docker run -d --name assignment-api -p 8000:8000 assignment5-rl
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:8000/; then break; fi
             sleep 2

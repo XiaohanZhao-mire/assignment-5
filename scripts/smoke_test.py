@@ -95,3 +95,13 @@ for model in ("diffusion", "energy"):
         assert struct.unpack(">II", content[16:24]) == (32, 32)
         assert content[24:26] == bytes((8, 2))  # 8-bit RGB
         print(f"PASS {model}: 32 x 32 RGB PNG")
+
+# Check the new RL route through the same HTTP server as the earlier assignments.
+payload = json.dumps({"prompt": "the young sailor", "seed": 42}).encode()
+req = Request(base + "/generate/rl", data=payload, headers={"Content-Type": "application/json"})
+with urlopen(req, timeout=30) as response:
+    result = json.load(response)
+words = result["generated_text"].split()
+assert len(words) == 10 and result["seed"] == 42
+assert result["format_match"] == (words[0] == "he" and words[-1] == "said")
+print(json.dumps(result))

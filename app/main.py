@@ -1,4 +1,4 @@
-"""Course API with embeddings, CIFAR-10 classification, and MNIST and CIFAR-10 generation."""
+"""Course API for text, embeddings and image models."""
 
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
@@ -7,6 +7,9 @@ from fastapi import FastAPI, HTTPException, Query, Request, UploadFile, File
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, StringConstraints
 
+import torch
+
+from app.format_policy import CHECKPOINT, FormatPolicy
 from app.bigram_model import BigramModel
 from app.embedding_model import EmbeddingModel
 from app.image_classifier import ImageClassifier, MAX_UPLOAD_BYTES
@@ -29,10 +32,11 @@ async def lifespan(app: FastAPI):
     app.state.image_classifier = ImageClassifier()
     app.state.digit_generator = DigitGenerator()
     app.state.cifar_generators = CifarGenerators()
+    app.state.format_policy = FormatPolicy(torch.load(CHECKPOINT, map_location="cpu", weights_only=True))
     yield
 
 
-app = FastAPI(title="Module 8: CIFAR-10 image generators", version="0.4.0", lifespan=lifespan)
+app = FastAPI(title="Course API with reinforcement-learned GPT formatting", version="0.5.0", lifespan=lifespan)
 
 
 @app.get('/generate-digit', responses={200: {'content': {'image/png': {}}}}, response_class=Response)
@@ -122,3 +126,17 @@ def generate_image(
     return Response(png, media_type="image/png", headers={
         "X-Seed": str(used_seed), "Cache-Control": "no-store",
     })
+
+
+class FormatRequest(BaseModel):
+    prompt: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    seed: Annotated[int | None, Field(strict=True, ge=0, le=4294967295)] = None
+
+
+@app.post("/generate/rl")
+def generate_formatted(body: FormatRequest, request: Request):
+    """Sample a ten-word continuation from the post-trained Practical GPT."""
+    try:
+        return request.app.state.format_policy.generate(body.prompt, body.seed)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
